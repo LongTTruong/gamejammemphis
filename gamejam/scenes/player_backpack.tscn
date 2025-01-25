@@ -26,7 +26,15 @@ border_width_right = 2
 border_width_bottom = 2
 border_color = Color(1, 0.92549, 0.152941, 1)
 
-[node name="PlayerBackpack" type="Node2D"]
+[node name="PlayerBackpack" type="Control"]
+layout_mode = 3
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
 script = ExtResource("1_dkcxl")
 
 [node name="PlayerInventory" type="Node" parent="."]
@@ -100,6 +108,7 @@ layout_mode = 2
 [node name="CtrlInventoryGridLeft" type="Control" parent="Control/VBoxContainer/BackpackWrapper/PanelContainer" node_paths=PackedStringArray("inventory")]
 unique_name_in_owner = true
 texture_filter = 1
+custom_minimum_size = Vector2(320, 320)
 layout_mode = 2
 script = ExtResource("6_1sli6")
 inventory = NodePath("../../../../../PlayerInventory")
@@ -125,5 +134,11 @@ icon_stretch_mode = 0
 unique_name_in_owner = true
 script = ExtResource("7_w24ul")
 protoset = ExtResource("3_t3w7w")
+
+[node name="Control2" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
 
 [connection signal="item_equipped" from="Control/VBoxContainer/HFlowContainer/ItemSlot1" to="." method="_on_item_slot_1_item_equipped"]
