@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=3 uid="uid://dxvvlck8lej3f"]
+[gd_scene load_steps=14 format=3 uid="uid://dxvvlck8lej3f"]
 
 [ext_resource type="Environment" uid="uid://jvmpkdwaeaq" path="res://scenes/main-environment.tres" id="1_q8fpv"]
 [ext_resource type="PackedScene" uid="uid://dl2ed4gkybggf" path="res://objects/player.tscn" id="2_elriq"]
@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://dpm3l05d7fu35" path="res://objects/platform.tscn" id="5_3s40e"]
 [ext_resource type="PackedScene" uid="uid://r7rt7pth4u7o" path="res://objects/wall_low.tscn" id="5_6vel1"]
 [ext_resource type="PackedScene" uid="uid://xvpik18yjlvj" path="res://scenes/player_backpack.tscn" id="5_llg8y"]
+[ext_resource type="PackedScene" uid="uid://dsj7cua1vbmaq" path="res://scenes/death_screen.tscn" id="6_xny6u"]
 [ext_resource type="PackedScene" uid="uid://c71evdjblk5wp" path="res://objects/wall_high.tscn" id="7_cabne"]
 [ext_resource type="PackedScene" uid="uid://bvx5cvigosg0s" path="res://objects/platform_large_grass.tscn" id="7_wggef"]
 [ext_resource type="PackedScene" uid="uid://d2g78tpqbyf5g" path="res://objects/enemy.tscn" id="8_7ty2f"]
@@ -67,6 +68,9 @@ label_settings = SubResource("LabelSettings_fpmwk")
 vertical_alignment = 2
 
 [node name="PlayerBackpack" parent="HUD" instance=ExtResource("5_llg8y")]
+unique_name_in_owner = true
+
+[node name="DeathScreen" parent="HUD" instance=ExtResource("6_xny6u")]
 unique_name_in_owner = true
 
 [node name="Enemies" type="Node" parent="."]

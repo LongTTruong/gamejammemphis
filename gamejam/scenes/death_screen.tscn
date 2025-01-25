@@ -1,0 +1,57 @@
+[gd_scene load_steps=4 format=3 uid="uid://dsj7cua1vbmaq"]
+
+[ext_resource type="Script" path="res://scripts/death_screen_control.gd" id="1_7y1jt"]
+[ext_resource type="Script" path="res://scripts/death_screen.gd" id="1_crx54"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_g74y1"]
+blend_mode = 1
+particles_animation = true
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[node name="DeathScreen" type="Control"]
+material = SubResource("CanvasItemMaterial_g74y1")
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_7y1jt")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -270.0
+offset_top = -70.0
+offset_right = 270.0
+offset_bottom = 70.0
+grow_horizontal = 2
+grow_vertical = 2
+bbcode_enabled = true
+text = "[center][font_size=102]U DIED[/font_size][/center]"
+fit_content = true
+scroll_active = false
+autowrap_mode = 2
+tab_size = 6
+
+[node name="Modulator" type="CanvasModulate" parent="."]
+unique_name_in_owner = true
+modulate = Color(1, 0, 0, 1)
+self_modulate = Color(1, 0, 0, 1)
+script = ExtResource("1_crx54")
+
+[node name="ColorRect" type="ColorRect" parent="Modulator"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 1920.0
+offset_bottom = 1080.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 0, 0, 0.207843)

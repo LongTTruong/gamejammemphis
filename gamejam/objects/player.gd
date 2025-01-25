@@ -17,6 +17,7 @@ var mouse_sensitivity = 1000
 var gamepad_sensitivity := 0.075
 
 var mouse_captured := true
+var did_die := false
 
 var movement_velocity: Vector3
 var rotation_target: Vector3
@@ -44,6 +45,7 @@ signal health_updated
 @onready var sound_footsteps = $SoundFootsteps
 @onready var blaster_cooldown = $Cooldown
 @onready var player_backpack = %PlayerBackpack
+@onready var death_screen = %DeathScreen
 
 
 @export var crosshair:TextureRect
@@ -51,13 +53,29 @@ signal health_updated
 # Functions
 
 func _ready():
-	
+	death_screen.visible = false
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	
 	weapon = weapons[weapon_index] # Weapon must never be nil
 	initiate_change_weapon(weapon_index)
 	
+
+func _on_death_timeout() -> void: 	
+	get_tree().reload_current_scene()
 	
+func _player_died():
+	if did_die:
+		return
+		
+	did_die = true
+	Audio.play("sounds/wasted.ogg")
+	death_screen.modulate_visibility(true)
+	
+	
+	await get_tree().create_timer(5.0).timeout 
+	queue_free()
+	get_tree().reload_current_scene()
+	did_die = false
 
 func _physics_process(delta):
 	
@@ -109,8 +127,7 @@ func _physics_process(delta):
 	# Falling/respawning
 	
 	if position.y < -10:
-		Audio.play("sounds/wasted.ogg")
-		get_tree().reload_current_scene()
+		_player_died()
 
 # Mouse movement
 
@@ -316,8 +333,7 @@ func damage(amount):
 	health_updated.emit(health) # Update health on HUD
 	
 	if health < 0:
-		Audio.play("sounds/wasted.ogg")
-		get_tree().reload_current_scene() # Reset when out of health
+		_player_died()
 
 
 func _on_player_backpack_item_equipped(item: InventoryItem) -> void:
