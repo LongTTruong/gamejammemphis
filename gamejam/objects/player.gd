@@ -321,7 +321,6 @@ func damage(amount):
 
 func _on_player_backpack_item_equipped(item: InventoryItem) -> void:
 	print("Equipped some shit")
-	print(item.get_prototype().get_id())
 	
 	var id = item.get_prototype().get_id()
 	
@@ -333,4 +332,3 @@ func _on_player_backpack_item_equipped(item: InventoryItem) -> void:
 	initiate_change_weapon(weapon_index)
 		
 	Audio.play("sounds/weapon_change.ogg")
-	pass # Replace with function body.

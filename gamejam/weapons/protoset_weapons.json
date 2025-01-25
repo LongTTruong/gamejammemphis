@@ -1,10 +1,10 @@
 {
 	"straw1": {
 		"name": "Straw Shooter 1",
-		"image": "res://images/item_book_blue.png"
+		"image": "res://images/straw.png"
 	},
 	"straw2": {
 		"name": "Straw Shooter 2",
-		"image": "res://images/item_scroll_blue.png"
+		"image": "res://images/straw2.jpg"
 	}
 }

@@ -5,9 +5,7 @@ signal item_equipped
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	var item1 = %PlayerInventory.create_and_add_item("item_1")
-	var item2 = %PlayerInventory.create_and_add_item("item_2")
-	print(item1, item2)	
+	var item1 = %PlayerInventory.get_item_with_prototype_id("straw1")
 	hide_backpack()
 	%ItemSlot1.equip(item1)
 	
