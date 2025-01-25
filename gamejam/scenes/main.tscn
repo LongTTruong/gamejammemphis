@@ -37,6 +37,9 @@ shadow_opacity = 0.75
 follow_viewport_enabled = true
 script = ExtResource("3_s8mkj")
 
+[node name="DeathScreen" parent="HUD" instance=ExtResource("6_xny6u")]
+unique_name_in_owner = true
+
 [node name="Crosshair" type="TextureRect" parent="HUD"]
 anchors_preset = 8
 anchor_left = 0.5
@@ -67,10 +70,26 @@ text = "100%"
 label_settings = SubResource("LabelSettings_fpmwk")
 vertical_alignment = 2
 
-[node name="PlayerBackpack" parent="HUD" instance=ExtResource("5_llg8y")]
-unique_name_in_owner = true
+[node name="Score" type="Label" parent="HUD"]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -104.0
+offset_top = -56.0
+offset_right = -14.0
+offset_bottom = -11.0
+grow_horizontal = 0
+grow_vertical = 0
+size_flags_horizontal = 0
+size_flags_vertical = 8
+text = "0/4"
+label_settings = SubResource("LabelSettings_fpmwk")
+horizontal_alignment = 2
+vertical_alignment = 2
 
-[node name="DeathScreen" parent="HUD" instance=ExtResource("6_xny6u")]
+[node name="PlayerBackpack" parent="HUD" instance=ExtResource("5_llg8y")]
 unique_name_in_owner = true
 
 [node name="Enemies" type="Node" parent="."]
@@ -172,3 +191,7 @@ transform = Transform3D(1.49603, 0.232188, 3.70243, 1.85892, 3.40786, -0.964843,
 
 [connection signal="health_updated" from="Player" to="HUD" method="_on_health_updated"]
 [connection signal="item_equipped" from="HUD/PlayerBackpack" to="Player" method="_on_player_backpack_item_equipped"]
+[connection signal="on_destroyed" from="Enemies/enemy-flying" to="HUD" method="_on_enemyflying_on_destroyed"]
+[connection signal="on_destroyed" from="Enemies/enemy-flying2" to="HUD" method="_on_enemyflying_on_destroyed"]
+[connection signal="on_destroyed" from="Enemies/enemy-flying3" to="HUD" method="_on_enemyflying_on_destroyed"]
+[connection signal="on_destroyed" from="Enemies/enemy-flying4" to="HUD" method="_on_enemyflying_on_destroyed"]

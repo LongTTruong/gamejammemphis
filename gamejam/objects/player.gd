@@ -37,6 +37,7 @@ var container_offset = Vector3(1.2, -1.1, -2.75)
 var tween:Tween
 
 signal health_updated
+signal score_updated
 
 @onready var camera = $Head/Camera
 @onready var raycast = $Head/Camera/RayCast
