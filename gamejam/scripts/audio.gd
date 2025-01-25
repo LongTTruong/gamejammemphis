@@ -28,8 +28,17 @@ func play(sound_path):  # Path (or multiple, separated by commas)
 
 func _process(_delta):
 	if not queue.is_empty() and not available.is_empty():
-		available[0].stream = load(queue.pop_front())
+		var queue_item = queue.pop_front()
+		
+		available[0].stream = load(queue_item)
 		available[0].play()
-		available[0].pitch_scale = randf_range(0.9, 1.1)
+		
+		print(queue_item)
+		if queue_item != "res://sounds/Taco_Bell_Bong.ogg" and queue_item != "res://sounds/wasted.ogg":
+			print("Not Taco Bell")
+			available[0].pitch_scale = randf_range(0.9, 1.1)
+		else:
+			available[0].pitch_scale = 1
+		
 
 		available.pop_front()

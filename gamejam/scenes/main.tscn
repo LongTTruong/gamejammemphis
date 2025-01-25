@@ -1,19 +1,15 @@
-[gd_scene load_steps=19 format=3 uid="uid://dxvvlck8lej3f"]
+[gd_scene load_steps=13 format=3 uid="uid://dxvvlck8lej3f"]
 
 [ext_resource type="Environment" uid="uid://jvmpkdwaeaq" path="res://scenes/main-environment.tres" id="1_q8fpv"]
 [ext_resource type="PackedScene" uid="uid://dl2ed4gkybggf" path="res://objects/player.tscn" id="2_elriq"]
 [ext_resource type="Script" path="res://scripts/hud.gd" id="3_s8mkj"]
 [ext_resource type="FontFile" uid="uid://biqtga8moh7ah" path="res://fonts/lilita_one_regular.ttf" id="3_w27de"]
-[ext_resource type="Script" path="res://addons/gloot/ui/ctrl_item_slot.gd" id="5_3b6f4"]
 [ext_resource type="PackedScene" uid="uid://dpm3l05d7fu35" path="res://objects/platform.tscn" id="5_3s40e"]
 [ext_resource type="PackedScene" uid="uid://r7rt7pth4u7o" path="res://objects/wall_low.tscn" id="5_6vel1"]
-[ext_resource type="Texture2D" uid="uid://bpmdtgysdm2tp" path="res://images/field_background.png" id="6_1mmxy"]
+[ext_resource type="PackedScene" uid="uid://xvpik18yjlvj" path="res://scenes/player_backpack.tscn" id="5_llg8y"]
 [ext_resource type="PackedScene" uid="uid://c71evdjblk5wp" path="res://objects/wall_high.tscn" id="7_cabne"]
-[ext_resource type="Texture2D" uid="uid://cdhuw0juxw3up" path="res://images/field_highlighted_background.png" id="7_vq2bo"]
 [ext_resource type="PackedScene" uid="uid://bvx5cvigosg0s" path="res://objects/platform_large_grass.tscn" id="7_wggef"]
 [ext_resource type="PackedScene" uid="uid://d2g78tpqbyf5g" path="res://objects/enemy.tscn" id="8_7ty2f"]
-[ext_resource type="Script" path="res://addons/gloot/core/item_slot.gd" id="8_poaax"]
-[ext_resource type="JSON" path="res://tests/data/protoset_basic.json" id="9_gxdo6"]
 [ext_resource type="PackedScene" uid="uid://oqfhfp1a80qd" path="res://objects/cloud.tscn" id="10_5ksau"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_fpmwk"]
@@ -21,14 +17,6 @@ font = ExtResource("3_w27de")
 font_size = 36
 outline_size = 12
 outline_color = Color(0, 0, 0, 0.470588)
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4x3l0"]
-texture = ExtResource("6_1mmxy")
-region_rect = Rect2(0, 0, 32, 32)
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_u6ngh"]
-texture = ExtResource("7_vq2bo")
-region_rect = Rect2(0, 0, 32, 32)
 
 [node name="Main" type="Node3D"]
 
@@ -39,11 +27,13 @@ environment = ExtResource("1_q8fpv")
 crosshair = NodePath("../HUD/Crosshair")
 
 [node name="Sun" type="DirectionalLight3D" parent="."]
-transform = Transform3D(-0.422618, -0.694272, 0.582563, 0, 0.642788, 0.766044, -0.906308, 0.323744, -0.271654, 0, 0, 0)
+transform = Transform3D(-0.422618, -0.694272, 0.582564, 0, 0.642788, 0.766044, -0.906308, 0.323744, -0.271654, 0, 7.05966, 0)
 shadow_enabled = true
+shadow_bias = 0.635
 shadow_opacity = 0.75
 
 [node name="HUD" type="CanvasLayer" parent="."]
+follow_viewport_enabled = true
 script = ExtResource("3_s8mkj")
 
 [node name="Crosshair" type="TextureRect" parent="HUD"]
@@ -62,58 +52,22 @@ scale = Vector2(0.35, 0.35)
 pivot_offset = Vector2(64, 64)
 
 [node name="Health" type="Label" parent="HUD"]
-offset_left = 48.0
-offset_top = 627.0
-offset_right = 138.0
-offset_bottom = 672.0
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = -56.0
+offset_right = 106.0
+offset_bottom = -11.0
+grow_vertical = 0
 size_flags_horizontal = 0
 size_flags_vertical = 8
 text = "100%"
 label_settings = SubResource("LabelSettings_fpmwk")
 vertical_alignment = 2
 
-[node name="HFlowContainer" type="HFlowContainer" parent="HUD"]
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -240.0
-offset_top = -64.0
-offset_right = 240.0
-offset_bottom = -16.0
-grow_horizontal = 2
-grow_vertical = 0
-alignment = 1
-last_wrap_alignment = 2
-
-[node name="InventorySlot1" type="Control" parent="HUD/HFlowContainer" node_paths=PackedStringArray("item_slot")]
+[node name="PlayerBackpack" parent="HUD" instance=ExtResource("5_llg8y")]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(48, 48)
-layout_mode = 2
-script = ExtResource("5_3b6f4")
-item_slot = NodePath("ItemSlot")
-icon_stretch_mode = 5
-slot_style = SubResource("StyleBoxTexture_4x3l0")
-slot_highlighted_style = SubResource("StyleBoxTexture_u6ngh")
-
-[node name="ItemSlot" type="Node" parent="HUD/HFlowContainer/InventorySlot1"]
-script = ExtResource("8_poaax")
-protoset = ExtResource("9_gxdo6")
-
-[node name="InventorySlot2" type="Control" parent="HUD/HFlowContainer" node_paths=PackedStringArray("item_slot")]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(48, 48)
-layout_mode = 2
-script = ExtResource("5_3b6f4")
-item_slot = NodePath("ItemSlot")
-icon_stretch_mode = 5
-slot_style = SubResource("StyleBoxTexture_4x3l0")
-slot_highlighted_style = SubResource("StyleBoxTexture_u6ngh")
-
-[node name="ItemSlot" type="Node" parent="HUD/HFlowContainer/InventorySlot2"]
-script = ExtResource("8_poaax")
-protoset = ExtResource("9_gxdo6")
 
 [node name="Enemies" type="Node" parent="."]
 
@@ -151,7 +105,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 2.5, -2.5)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 3, -3.5)
 
 [node name="platform4" parent="Level" instance=ExtResource("5_3s40e")]
-transform = Transform3D(0.707107, 0, -0.707107, 0, 1, 0, 0.707107, 0, 0.707107, 7, 1, -2)
+transform = Transform3D(-0.890967, 0, -0.454068, 0, 1, 0, 0.454068, 0, -0.890967, 7, 1, -2)
 
 [node name="wall-high" parent="Level" instance=ExtResource("7_cabne")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 1.5, 4)
@@ -209,4 +163,8 @@ transform = Transform3D(1.73205, 0, 1, 0, 2, 0, -1, 0, 1.73205, -30.1261, 2.4268
 [node name="cube4" parent="Decoration" instance=ExtResource("10_5ksau")]
 transform = Transform3D(1.12202, 1.39419, -2.40776, 1.53922, 1.85165, 1.78946, 2.31773, -1.90463, -0.0227883, -0.881504, 13.0297, -30.1859)
 
+[node name="cube2" parent="." instance=ExtResource("10_5ksau")]
+transform = Transform3D(1.49603, 0.232188, 3.70243, 1.85892, 3.40786, -0.964843, -3.21035, 2.08149, 1.16666, -9.48509, -7.4684, 3.67195)
+
 [connection signal="health_updated" from="Player" to="HUD" method="_on_health_updated"]
+[connection signal="item_equipped" from="HUD/PlayerBackpack" to="Player" method="_on_player_backpack_item_equipped"]

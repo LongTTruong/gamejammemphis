@@ -7,6 +7,9 @@ extends CharacterBody3D
 @export_subgroup("Weapons")
 @export var weapons: Array[Weapon] = []
 
+
+var items: Array[InventoryItem] = [];
+
 var weapon: Weapon
 var weapon_index := 0
 
@@ -40,6 +43,8 @@ signal health_updated
 @onready var container = $Head/Camera/SubViewportContainer/SubViewport/CameraItem/Container
 @onready var sound_footsteps = $SoundFootsteps
 @onready var blaster_cooldown = $Cooldown
+@onready var player_backpack = %PlayerBackpack
+
 
 @export var crosshair:TextureRect
 
@@ -51,6 +56,8 @@ func _ready():
 	
 	weapon = weapons[weapon_index] # Weapon must never be nil
 	initiate_change_weapon(weapon_index)
+	
+	
 
 func _physics_process(delta):
 	
@@ -64,6 +71,7 @@ func _physics_process(delta):
 	var applied_velocity: Vector3
 	
 	movement_velocity = transform.basis * movement_velocity # Move forward
+	
 	
 	applied_velocity = velocity.lerp(movement_velocity, delta * 10)
 	applied_velocity.y = -gravity
@@ -101,6 +109,7 @@ func _physics_process(delta):
 	# Falling/respawning
 	
 	if position.y < -10:
+		Audio.play("sounds/wasted.ogg")
 		get_tree().reload_current_scene()
 
 # Mouse movement
@@ -117,7 +126,7 @@ func handle_controls(_delta):
 	
 	# Mouse capture
 	
-	if Input.is_action_just_pressed("mouse_capture"):
+	if Input.is_action_just_pressed("mouse_capture") and !player_backpack.is_backpack_visible():
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 		mouse_captured = true
 	
@@ -126,6 +135,21 @@ func handle_controls(_delta):
 		mouse_captured = false
 		
 		input_mouse = Vector2.ZERO
+		
+	if Input.is_action_just_pressed("open_backpack"):
+		if (!player_backpack.is_backpack_visible()):
+			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+			mouse_captured = false
+			input_mouse = Vector2.ZERO
+			player_backpack.show_backpack()
+			print("Backpack is visible")
+		else:
+			player_backpack.hide_backpack()
+			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+			mouse_captured = true
+			print("Backpack is not visible")
+			
+
 	
 	# Movement
 	
@@ -186,7 +210,7 @@ func action_jump():
 
 func action_shoot():
 	
-	if Input.is_action_pressed("shoot"):
+	if Input.is_action_pressed("shoot") and mouse_captured:
 	
 		if !blaster_cooldown.is_stopped(): return # Cooldown for shooting
 		
@@ -292,4 +316,20 @@ func damage(amount):
 	health_updated.emit(health) # Update health on HUD
 	
 	if health < 0:
+		Audio.play("sounds/wasted.ogg")
 		get_tree().reload_current_scene() # Reset when out of health
+
+
+func _on_player_backpack_item_equipped(item: InventoryItem) -> void:
+	print("Equipped some shit")
+	
+	var id = item.get_prototype().get_id()
+	
+	if id == "straw1":
+		weapon_index = 0
+	else:
+		weapon_index = 1
+
+	initiate_change_weapon(weapon_index)
+		
+	Audio.play("sounds/weapon_change.ogg")

@@ -38,7 +38,7 @@ func damage(amount):
 # Destroy the enemy when out of health
 
 func destroy():
-	Audio.play("sounds/enemy_destroy.ogg")
+	Audio.play("sounds/Taco_Bell_Bong.ogg")
 
 	destroyed = true
 	queue_free()
