@@ -1,0 +1,133 @@
+[gd_scene load_steps=13 format=3 uid="uid://xvpik18yjlvj"]
+
+[ext_resource type="Script" path="res://addons/gloot/core/inventory.gd" id="1_14scs"]
+[ext_resource type="JSON" path="res://tests/data/protoset_basic.json" id="2_ft83q"]
+[ext_resource type="Script" path="res://scenes/inventory_manager.gd" id="3_0hvsu"]
+[ext_resource type="Script" path="res://addons/gloot/ui/ctrl_item_slot.gd" id="4_56sfg"]
+[ext_resource type="Script" path="res://addons/gloot/core/constraints/grid_constraint.gd" id="4_p0p84"]
+[ext_resource type="Texture2D" uid="uid://bpmdtgysdm2tp" path="res://images/field_background.png" id="5_dvrvd"]
+[ext_resource type="Script" path="res://addons/gloot/ui/ctrl_inventory_grid.gd" id="6_1sli6"]
+[ext_resource type="Texture2D" uid="uid://cdhuw0juxw3up" path="res://images/field_highlighted_background.png" id="6_h8sfp"]
+[ext_resource type="Script" path="res://addons/gloot/core/item_slot.gd" id="7_w24ul"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_glkuf"]
+texture = ExtResource("5_dvrvd")
+region_rect = Rect2(0, 0, 32, 32)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_xj2tr"]
+texture = ExtResource("6_h8sfp")
+region_rect = Rect2(0, 0, 32, 32)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5gc77"]
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.92549, 0.152941, 1)
+
+[node name="PlayerBackpack" type="Node2D"]
+
+[node name="InventoryManager" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("3_0hvsu")
+
+[node name="PlayerInventory" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("1_14scs")
+protoset = ExtResource("2_ft83q")
+_serialized_format = {
+"constraints": {
+"res://addons/gloot/core/constraints/grid_constraint.gd": {
+"data": {
+"item_positions": {
+"1": "Vector2i(0, 1)",
+"2": "Vector2i(0, 2)"
+},
+"size": "Vector2i(5, 5)"
+},
+"name": &"GridConstraint"
+}
+},
+"items": [{
+"protoset": "res://tests/data/protoset_basic.json",
+"prototype_id": "item1"
+}, {
+"protoset": "res://tests/data/protoset_basic.json",
+"prototype_id": "item_2"
+}, {
+"protoset": "res://tests/data/protoset_basic.json",
+"prototype_id": "item1"
+}],
+"node_name": "PlayerInventory",
+"protoset": "res://tests/data/protoset_basic.json"
+}
+
+[node name="GridConstraint" type="Node" parent="PlayerInventory"]
+script = ExtResource("4_p0p84")
+size = Vector2i(5, 5)
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+offset_left = -304.0
+offset_top = -392.0
+offset_right = 304.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -270.0
+offset_top = -220.0
+offset_right = 230.0
+offset_bottom = 180.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+size_flags_stretch_ratio = 1.14
+alignment = 2
+
+[node name="BackpackWrapper" type="VBoxContainer" parent="Control/VBoxContainer"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+alignment = 1
+
+[node name="PanelContainer" type="PanelContainer" parent="Control/VBoxContainer/BackpackWrapper"]
+layout_mode = 2
+
+[node name="CtrlInventoryGridLeft" type="Control" parent="Control/VBoxContainer/BackpackWrapper/PanelContainer" node_paths=PackedStringArray("inventory")]
+unique_name_in_owner = true
+texture_filter = 1
+custom_minimum_size = Vector2(160, 160)
+layout_mode = 2
+script = ExtResource("6_1sli6")
+inventory = NodePath("../../../../../PlayerInventory")
+field_style = SubResource("StyleBoxTexture_glkuf")
+field_highlighted_style = SubResource("StyleBoxTexture_xj2tr")
+selection_style = SubResource("StyleBoxFlat_5gc77")
+
+[node name="HFlowContainer" type="HFlowContainer" parent="Control/VBoxContainer"]
+layout_mode = 2
+alignment = 1
+last_wrap_alignment = 2
+
+[node name="CtrlItemSlot1" type="Control" parent="Control/VBoxContainer/HFlowContainer" node_paths=PackedStringArray("item_slot")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(34, 34)
+layout_mode = 2
+script = ExtResource("4_56sfg")
+item_slot = NodePath("../ItemSlot1")
+
+[node name="ItemSlot1" type="Node" parent="Control/VBoxContainer/HFlowContainer"]
+unique_name_in_owner = true
+script = ExtResource("7_w24ul")
+protoset = ExtResource("2_ft83q")

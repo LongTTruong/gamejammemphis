@@ -43,6 +43,8 @@ signal health_updated
 @onready var container = $Head/Camera/SubViewportContainer/SubViewport/CameraItem/Container
 @onready var sound_footsteps = $SoundFootsteps
 @onready var blaster_cooldown = $Cooldown
+@onready var inventory_manager = get_node("../HUD/PlayerBackpack/InventoryManager")
+
 
 @export var crosshair:TextureRect
 
@@ -123,7 +125,7 @@ func handle_controls(_delta):
 	
 	# Mouse capture
 	
-	if Input.is_action_just_pressed("mouse_capture"):
+	if Input.is_action_just_pressed("mouse_capture") and !inventory_manager.is_backpack_visible():
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 		mouse_captured = true
 	
@@ -132,6 +134,21 @@ func handle_controls(_delta):
 		mouse_captured = false
 		
 		input_mouse = Vector2.ZERO
+		
+	if Input.is_action_just_pressed("open_backpack"):
+		if (!inventory_manager.is_backpack_visible()):
+			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+			mouse_captured = false
+			input_mouse = Vector2.ZERO
+			inventory_manager.show_backpack()
+			print("Backpack is visible")
+		else:
+			inventory_manager.hide_backpack()
+			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+			mouse_captured = true
+			print("Backpack is not visible")
+			
+
 	
 	# Movement
 	
@@ -192,7 +209,7 @@ func action_jump():
 
 func action_shoot():
 	
-	if Input.is_action_pressed("shoot"):
+	if Input.is_action_pressed("shoot") and mouse_captured:
 	
 		if !blaster_cooldown.is_stopped(): return # Cooldown for shooting
 		
