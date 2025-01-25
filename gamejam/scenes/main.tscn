@@ -1,4 +1,4 @@
-[gd_scene load_steps=19 format=3 uid="uid://dxvvlck8lej3f"]
+[gd_scene load_steps=20 format=3 uid="uid://dxvvlck8lej3f"]
 
 [ext_resource type="Environment" uid="uid://jvmpkdwaeaq" path="res://scenes/main-environment.tres" id="1_q8fpv"]
 [ext_resource type="PackedScene" uid="uid://dl2ed4gkybggf" path="res://objects/player.tscn" id="2_elriq"]
@@ -15,6 +15,7 @@
 [ext_resource type="Script" path="res://addons/gloot/core/item_slot.gd" id="8_poaax"]
 [ext_resource type="JSON" path="res://tests/data/protoset_basic.json" id="9_gxdo6"]
 [ext_resource type="PackedScene" uid="uid://oqfhfp1a80qd" path="res://objects/cloud.tscn" id="10_5ksau"]
+[ext_resource type="PackedScene" uid="uid://isylvwwh0hle" path="res://objects/grandma.tscn" id="13_xvjby"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_fpmwk"]
 font = ExtResource("3_w27de")
@@ -133,6 +134,10 @@ player = NodePath("../../Player")
 transform = Transform3D(0.707107, 0, -0.707107, 0, 1, 0, 0.707107, 0, 0.707107, 15.5, 4, -7.5)
 player = NodePath("../../Player")
 
+[node name="Grandma" parent="Enemies" instance=ExtResource("13_xvjby")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.42749, 1.45974, 0)
+player_path = NodePath("../../Player")
+
 [node name="Level" type="Node" parent="."]
 
 [node name="wall-low" parent="Level" instance=ExtResource("5_6vel1")]
@@ -140,6 +145,12 @@ transform = Transform3D(0.965926, 0, 0.258819, 0, 1, 0, -0.258819, 0, 0.965926, 
 
 [node name="wall-low3" parent="Level" instance=ExtResource("5_6vel1")]
 transform = Transform3D(-1, 0, -1.19209e-07, 0, 1, 0, 1.19209e-07, 0, -1, 6.07912, 1.05, 6.59834)
+
+[node name="wall-high" parent="Level" instance=ExtResource("7_cabne")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 1.5, 4)
+
+[node name="wall-high2" parent="Level" instance=ExtResource("7_cabne")]
+transform = Transform3D(0.707107, 0, -0.707107, 0, 1, 0, 0.707107, 0, 0.707107, 11.5, 3, -5.5)
 
 [node name="platform" parent="Level" instance=ExtResource("5_3s40e")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0, 6.5)
@@ -152,12 +163,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 3, -3.5)
 
 [node name="platform4" parent="Level" instance=ExtResource("5_3s40e")]
 transform = Transform3D(0.707107, 0, -0.707107, 0, 1, 0, 0.707107, 0, 0.707107, 7, 1, -2)
-
-[node name="wall-high" parent="Level" instance=ExtResource("7_cabne")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 1.5, 4)
-
-[node name="wall-high2" parent="Level" instance=ExtResource("7_cabne")]
-transform = Transform3D(0.707107, 0, -0.707107, 0, 1, 0, 0.707107, 0, 0.707107, 11.5, 3, -5.5)
 
 [node name="platform-large-grass" parent="Level" instance=ExtResource("7_wggef")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
