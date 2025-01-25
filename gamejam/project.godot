@@ -10,9 +10,8 @@ config_version=5
 
 [application]
 
-config/name="Boba The Movie The Game 2"
+config/name="Boba Strike: Globally Offensive"
 config/version="0.1"
-config/tags=PackedStringArray("starterkit")
 run/main_scene="res://scenes/main.tscn"
 config/features=PackedStringArray("4.3", "Forward Plus")
 boot_splash/bg_color=Color(0.92549, 0.92549, 0.960784, 1)
