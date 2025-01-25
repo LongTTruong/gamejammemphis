@@ -11,6 +11,8 @@ var time := 0.0
 var target_position: Vector3
 var destroyed := false
 
+signal on_destroyed
+
 # When ready, save the initial position
 
 func _ready():
@@ -41,6 +43,7 @@ func destroy():
 	Audio.play("sounds/Taco_Bell_Bong.ogg")
 
 	destroyed = true
+	on_destroyed.emit()
 	queue_free()
 
 # Shoot when timer hits 0
