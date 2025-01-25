@@ -7,6 +7,9 @@ extends CharacterBody3D
 @export_subgroup("Weapons")
 @export var weapons: Array[Weapon] = []
 
+
+var items: Array[InventoryItem] = [];
+
 var weapon: Weapon
 var weapon_index := 0
 
@@ -51,6 +54,8 @@ func _ready():
 	
 	weapon = weapons[weapon_index] # Weapon must never be nil
 	initiate_change_weapon(weapon_index)
+	
+	
 
 func _physics_process(delta):
 	
@@ -64,6 +69,7 @@ func _physics_process(delta):
 	var applied_velocity: Vector3
 	
 	movement_velocity = transform.basis * movement_velocity # Move forward
+	
 	
 	applied_velocity = velocity.lerp(movement_velocity, delta * 10)
 	applied_velocity.y = -gravity
