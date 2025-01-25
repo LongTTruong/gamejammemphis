@@ -43,7 +43,7 @@ signal health_updated
 @onready var container = $Head/Camera/SubViewportContainer/SubViewport/CameraItem/Container
 @onready var sound_footsteps = $SoundFootsteps
 @onready var blaster_cooldown = $Cooldown
-@onready var player_backpack = get_node("../HUD/PlayerBackpack")
+@onready var player_backpack = %PlayerBackpack
 
 
 @export var crosshair:TextureRect
