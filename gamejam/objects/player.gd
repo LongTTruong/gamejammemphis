@@ -109,6 +109,7 @@ func _physics_process(delta):
 	# Falling/respawning
 	
 	if position.y < -10:
+		Audio.play("sounds/wasted.ogg")
 		get_tree().reload_current_scene()
 
 # Mouse movement
@@ -315,6 +316,7 @@ func damage(amount):
 	health_updated.emit(health) # Update health on HUD
 	
 	if health < 0:
+		Audio.play("sounds/wasted.ogg")
 		get_tree().reload_current_scene() # Reset when out of health
 
 
