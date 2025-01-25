@@ -281,11 +281,11 @@ func action_shoot():
 func action_weapon_toggle():
 	
 	if Input.is_action_just_pressed("weapon_toggle"):
-		
-		weapon_index = wrap(weapon_index + 1, 0, weapons.size())
-		initiate_change_weapon(weapon_index)
-		
-		Audio.play("sounds/weapon_change.ogg")
+		var curr_weapon = %PlayerBackpack.get_current_weapon()
+		if (curr_weapon == "straw1"):
+			%PlayerBackpack.change_weapon("straw2")
+		else:
+			%PlayerBackpack.change_weapon("straw1")
 
 # Initiates the weapon changing animation (tween)
 
