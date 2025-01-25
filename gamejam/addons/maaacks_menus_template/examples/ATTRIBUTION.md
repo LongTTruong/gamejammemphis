@@ -2,8 +2,13 @@
 ## Collaborators
 
 ### Role
-Person 1  
-Person 2  
+Albert
+Janet
+Keaton
+Long
+Olive
+Sarah
+
 [Person w/ Link]()  
 
 
