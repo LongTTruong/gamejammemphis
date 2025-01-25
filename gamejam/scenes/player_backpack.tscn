@@ -1,8 +1,8 @@
 [gd_scene load_steps=13 format=3 uid="uid://xvpik18yjlvj"]
 
 [ext_resource type="Script" path="res://addons/gloot/core/inventory.gd" id="1_14scs"]
-[ext_resource type="JSON" path="res://tests/data/protoset_basic.json" id="2_ft83q"]
-[ext_resource type="Script" path="res://scenes/inventory_manager.gd" id="3_0hvsu"]
+[ext_resource type="Script" path="res://scenes/player_backpack.gd" id="1_dkcxl"]
+[ext_resource type="JSON" path="res://weapons/protoset_weapons.json" id="3_t3w7w"]
 [ext_resource type="Script" path="res://addons/gloot/ui/ctrl_item_slot.gd" id="4_56sfg"]
 [ext_resource type="Script" path="res://addons/gloot/core/constraints/grid_constraint.gd" id="4_p0p84"]
 [ext_resource type="Texture2D" uid="uid://bpmdtgysdm2tp" path="res://images/field_background.png" id="5_dvrvd"]
@@ -27,22 +27,18 @@ border_width_bottom = 2
 border_color = Color(1, 0.92549, 0.152941, 1)
 
 [node name="PlayerBackpack" type="Node2D"]
-
-[node name="InventoryManager" type="Node" parent="."]
-unique_name_in_owner = true
-script = ExtResource("3_0hvsu")
+script = ExtResource("1_dkcxl")
 
 [node name="PlayerInventory" type="Node" parent="."]
 unique_name_in_owner = true
 script = ExtResource("1_14scs")
-protoset = ExtResource("2_ft83q")
+protoset = ExtResource("3_t3w7w")
 _serialized_format = {
 "constraints": {
 "res://addons/gloot/core/constraints/grid_constraint.gd": {
 "data": {
 "item_positions": {
-"1": "Vector2i(0, 1)",
-"2": "Vector2i(0, 2)"
+"1": "Vector2i(0, 1)"
 },
 "size": "Vector2i(5, 5)"
 },
@@ -50,17 +46,14 @@ _serialized_format = {
 }
 },
 "items": [{
-"protoset": "res://tests/data/protoset_basic.json",
-"prototype_id": "item1"
+"protoset": "res://weapons/protoset_weapons.json",
+"prototype_id": "straw1"
 }, {
-"protoset": "res://tests/data/protoset_basic.json",
-"prototype_id": "item_2"
-}, {
-"protoset": "res://tests/data/protoset_basic.json",
-"prototype_id": "item1"
+"protoset": "res://weapons/protoset_weapons.json",
+"prototype_id": "straw2"
 }],
 "node_name": "PlayerInventory",
-"protoset": "res://tests/data/protoset_basic.json"
+"protoset": "res://weapons/protoset_weapons.json"
 }
 
 [node name="GridConstraint" type="Node" parent="PlayerInventory"]
@@ -69,6 +62,7 @@ size = Vector2i(5, 5)
 
 [node name="Control" type="Control" parent="."]
 layout_mode = 3
+anchors_preset = 0
 offset_left = -304.0
 offset_top = -392.0
 offset_right = 304.0
@@ -95,7 +89,6 @@ alignment = 2
 
 [node name="BackpackWrapper" type="VBoxContainer" parent="Control/VBoxContainer"]
 unique_name_in_owner = true
-visible = false
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
@@ -107,10 +100,11 @@ layout_mode = 2
 [node name="CtrlInventoryGridLeft" type="Control" parent="Control/VBoxContainer/BackpackWrapper/PanelContainer" node_paths=PackedStringArray("inventory")]
 unique_name_in_owner = true
 texture_filter = 1
-custom_minimum_size = Vector2(160, 160)
+custom_minimum_size = Vector2(320, 320)
 layout_mode = 2
 script = ExtResource("6_1sli6")
 inventory = NodePath("../../../../../PlayerInventory")
+field_dimensions = Vector2(64, 64)
 field_style = SubResource("StyleBoxTexture_glkuf")
 field_highlighted_style = SubResource("StyleBoxTexture_xj2tr")
 selection_style = SubResource("StyleBoxFlat_5gc77")
@@ -122,12 +116,15 @@ last_wrap_alignment = 2
 
 [node name="CtrlItemSlot1" type="Control" parent="Control/VBoxContainer/HFlowContainer" node_paths=PackedStringArray("item_slot")]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(34, 34)
+custom_minimum_size = Vector2(64, 64)
 layout_mode = 2
 script = ExtResource("4_56sfg")
 item_slot = NodePath("../ItemSlot1")
+icon_stretch_mode = 0
 
 [node name="ItemSlot1" type="Node" parent="Control/VBoxContainer/HFlowContainer"]
 unique_name_in_owner = true
 script = ExtResource("7_w24ul")
-protoset = ExtResource("2_ft83q")
+protoset = ExtResource("3_t3w7w")
+
+[connection signal="item_equipped" from="Control/VBoxContainer/HFlowContainer/ItemSlot1" to="." method="_on_item_slot_1_item_equipped"]

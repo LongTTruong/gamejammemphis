@@ -43,7 +43,7 @@ signal health_updated
 @onready var container = $Head/Camera/SubViewportContainer/SubViewport/CameraItem/Container
 @onready var sound_footsteps = $SoundFootsteps
 @onready var blaster_cooldown = $Cooldown
-@onready var inventory_manager = get_node("../HUD/PlayerBackpack/InventoryManager")
+@onready var player_backpack = get_node("../HUD/PlayerBackpack")
 
 
 @export var crosshair:TextureRect
@@ -125,7 +125,7 @@ func handle_controls(_delta):
 	
 	# Mouse capture
 	
-	if Input.is_action_just_pressed("mouse_capture") and !inventory_manager.is_backpack_visible():
+	if Input.is_action_just_pressed("mouse_capture") and !player_backpack.is_backpack_visible():
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 		mouse_captured = true
 	
@@ -136,14 +136,14 @@ func handle_controls(_delta):
 		input_mouse = Vector2.ZERO
 		
 	if Input.is_action_just_pressed("open_backpack"):
-		if (!inventory_manager.is_backpack_visible()):
+		if (!player_backpack.is_backpack_visible()):
 			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 			mouse_captured = false
 			input_mouse = Vector2.ZERO
-			inventory_manager.show_backpack()
+			player_backpack.show_backpack()
 			print("Backpack is visible")
 		else:
-			inventory_manager.hide_backpack()
+			player_backpack.hide_backpack()
 			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 			mouse_captured = true
 			print("Backpack is not visible")
@@ -317,3 +317,20 @@ func damage(amount):
 	
 	if health < 0:
 		get_tree().reload_current_scene() # Reset when out of health
+
+
+func _on_player_backpack_item_equipped(item: InventoryItem) -> void:
+	print("Equipped some shit")
+	print(item.get_prototype().get_id())
+	
+	var id = item.get_prototype().get_id()
+	
+	if id == "straw1":
+		weapon_index = 0
+	else:
+		weapon_index = 1
+
+	initiate_change_weapon(weapon_index)
+		
+	Audio.play("sounds/weapon_change.ogg")
+	pass # Replace with function body.
