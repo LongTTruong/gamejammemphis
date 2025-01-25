@@ -10,7 +10,7 @@ extends CharacterBody3D
 var weapon: Weapon
 var weapon_index := 0
 
-var mouse_sensitivity = 700
+var mouse_sensitivity = 1000
 var gamepad_sensitivity := 0.075
 
 var mouse_captured := true
@@ -73,10 +73,10 @@ func _physics_process(delta):
 	
 	# Rotation
 	
-	camera.rotation.z = lerp_angle(camera.rotation.z, -input_mouse.x * 25 * delta, delta * 5)	
+	camera.rotation.z = lerp_angle(camera.rotation.z, -input_mouse.x * 25 * delta, delta * 50)
 	
-	camera.rotation.x = lerp_angle(camera.rotation.x, rotation_target.x, delta * 25)
-	rotation.y = lerp_angle(rotation.y, rotation_target.y, delta * 25)
+	camera.rotation.x = lerp_angle(camera.rotation.x, rotation_target.x, delta * 50)
+	rotation.y = lerp_angle(rotation.y, rotation_target.y, delta * 50)
 	
 	container.position = lerp(container.position, container_offset - (basis.inverse() * applied_velocity / 30), delta * 10)
 	
