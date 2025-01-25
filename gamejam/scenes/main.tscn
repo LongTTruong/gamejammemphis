@@ -1,4 +1,4 @@
-[gd_scene load_steps=20 format=3 uid="uid://dxvvlck8lej3f"]
+[gd_scene load_steps=21 format=3 uid="uid://dxvvlck8lej3f"]
 
 [ext_resource type="Environment" uid="uid://jvmpkdwaeaq" path="res://scenes/main-environment.tres" id="1_q8fpv"]
 [ext_resource type="PackedScene" uid="uid://dl2ed4gkybggf" path="res://objects/player.tscn" id="2_elriq"]
@@ -30,6 +30,10 @@ region_rect = Rect2(0, 0, 32, 32)
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_u6ngh"]
 texture = ExtResource("7_vq2bo")
 region_rect = Rect2(0, 0, 32, 32)
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_is6mp"]
+vertices = PackedVector3Array(-4.61088, 1.5, -7.61088, -3.61088, 1.5, -3.36088, 0.639122, 1.5, -4.36088, -0.360878, 1.5, -8.61088, 9.63912, 3.5, -4.86088, 8.88912, 3.5, -4.36088, 12.8891, 3.5, -2.11088, 14.8891, 3.5, -5.61088, 11.1391, 3.5, -7.86088, 1.88912, 4, -4.11088, 1.88912, 4, -2.86088, 3.13912, 4, -2.86088, 3.13912, 4, -4.11088, -7.11088, 3.5, -3.11088, -7.11088, 3.5, -1.86088, -5.86088, 3.5, -1.86088, -5.86088, 3.5, -3.11088, 6.13912, 2, -2.11088, 6.88912, 2, -1.11088, 7.88912, 2, -1.86088, 7.13912, 2, -2.86088, -2.11088, 0.5, -2.11088, -2.11088, 0.5, 2.13912, 2.13912, 0.5, 2.13912, 2.13912, 0.5, -2.11088, -7.61088, 2, -0.110878, -8.61088, 2, 3.63912, -8.61088, 2, 4.13912, -4.36088, 2, 5.13912, -3.36088, 2, 1.13912, 2.38912, 1.5, 3.88912, 3.38912, 1.5, 8.13912, 7.63912, 1.5, 7.13912, 6.63912, 1.5, 2.88912, -3.11088, 1, 5.88912, -3.11088, 1, 7.13912, -1.86088, 1, 7.13912, -1.86088, 1, 5.88912)
+polygons = [PackedInt32Array(3, 2, 0), PackedInt32Array(0, 2, 1), PackedInt32Array(4, 6, 5), PackedInt32Array(8, 7, 4), PackedInt32Array(4, 7, 6), PackedInt32Array(12, 11, 9), PackedInt32Array(9, 11, 10), PackedInt32Array(16, 15, 13), PackedInt32Array(13, 15, 14), PackedInt32Array(20, 19, 17), PackedInt32Array(17, 19, 18), PackedInt32Array(24, 23, 21), PackedInt32Array(21, 23, 22), PackedInt32Array(26, 25, 27), PackedInt32Array(27, 25, 29), PackedInt32Array(27, 29, 28), PackedInt32Array(33, 32, 30), PackedInt32Array(30, 32, 31), PackedInt32Array(37, 36, 34), PackedInt32Array(34, 36, 35)]
 
 [node name="Main" type="Node3D"]
 
@@ -135,7 +139,8 @@ transform = Transform3D(0.707107, 0, -0.707107, 0, 1, 0, 0.707107, 0, 0.707107, 
 player = NodePath("../../Player")
 
 [node name="Grandma" parent="Enemies" instance=ExtResource("13_xvjby")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.42749, 1.45974, 0)
+transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, 0.00428128, 0.0116691, 1.60518)
+SPEED = 2.0
 player_path = NodePath("../../Player")
 
 [node name="Level" type="Node" parent="."]
@@ -152,31 +157,34 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 1.5, 4)
 [node name="wall-high2" parent="Level" instance=ExtResource("7_cabne")]
 transform = Transform3D(0.707107, 0, -0.707107, 0, 1, 0, 0.707107, 0, 0.707107, 11.5, 3, -5.5)
 
-[node name="platform" parent="Level" instance=ExtResource("5_3s40e")]
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="Level"]
+navigation_mesh = SubResource("NavigationMesh_is6mp")
+
+[node name="platform" parent="Level/NavigationRegion3D" instance=ExtResource("5_3s40e")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0, 6.5)
 
-[node name="platform2" parent="Level" instance=ExtResource("5_3s40e")]
+[node name="platform2" parent="Level/NavigationRegion3D" instance=ExtResource("5_3s40e")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 2.5, -2.5)
 
-[node name="platform3" parent="Level" instance=ExtResource("5_3s40e")]
+[node name="platform3" parent="Level/NavigationRegion3D" instance=ExtResource("5_3s40e")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 3, -3.5)
 
-[node name="platform4" parent="Level" instance=ExtResource("5_3s40e")]
+[node name="platform4" parent="Level/NavigationRegion3D" instance=ExtResource("5_3s40e")]
 transform = Transform3D(0.707107, 0, -0.707107, 0, 1, 0, 0.707107, 0, 0.707107, 7, 1, -2)
 
-[node name="platform-large-grass" parent="Level" instance=ExtResource("7_wggef")]
+[node name="platform-large-grass" parent="Level/NavigationRegion3D" instance=ExtResource("7_wggef")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
 
-[node name="platform-large-grass2" parent="Level" instance=ExtResource("7_wggef")]
+[node name="platform-large-grass2" parent="Level/NavigationRegion3D" instance=ExtResource("7_wggef")]
 transform = Transform3D(0.965926, 0, 0.258819, 0, 1, 0, -0.258819, 0, 0.965926, -2, 0.5, -6)
 
-[node name="platform-large-grass3" parent="Level" instance=ExtResource("7_wggef")]
+[node name="platform-large-grass3" parent="Level/NavigationRegion3D" instance=ExtResource("7_wggef")]
 transform = Transform3D(0.965926, 0, -0.258819, 0, 1, 0, 0.258819, 0, 0.965926, -6, 1, 2.5)
 
-[node name="platform-large-grass5" parent="Level" instance=ExtResource("7_wggef")]
+[node name="platform-large-grass5" parent="Level/NavigationRegion3D" instance=ExtResource("7_wggef")]
 transform = Transform3D(0.866026, 0, -0.5, 0, 1, 0, 0.5, 0, 0.866026, 12, 2.5, -5)
 
-[node name="platform-large-grass4" parent="Level" instance=ExtResource("7_wggef")]
+[node name="platform-large-grass4" parent="Level/NavigationRegion3D" instance=ExtResource("7_wggef")]
 transform = Transform3D(0.965926, 0, 0.258819, 0, 1, 0, -0.258819, 0, 0.965926, 5, 0.5, 5.5)
 
 [node name="Decoration" type="Node" parent="."]
