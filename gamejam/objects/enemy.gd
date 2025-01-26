@@ -1,4 +1,4 @@
-extends Node3D
+extends CharacterBody3D
 
 @export var player: Node3D
 
@@ -13,21 +13,30 @@ var destroyed := false
 
 signal on_destroyed
 
+@export var SPEED = 2.0
+@export var player_path : NodePath
+
+@onready var nav_agent = $NavigationAgent3D
+@onready var animation_player = $AnimationPlayer
+
 # When ready, save the initial position
 
 func _ready():
 	target_position = self.position
+	player = get_tree().get_first_node_in_group("player")
 
+func _physics_process(delta):
+	# handle_gravity(delta)
+	if player:
+		# Look at player
+		self.look_at(player.position + Vector3(0, 0.5, 0), Vector3.UP, true)
+		rotate_y(deg_to_rad(rotation.y * SPEED))
 
-func _process(delta):
-	if player == null:
-		return
-	self.look_at(player.position + Vector3(0, 0.5, 0), Vector3.UP, true)  # Look at player
-	target_position.y += (cos(time * 5) * 1) * delta  # Sine movement (up and down)
+		var direction = (player.global_position - self.global_position).normalized()
 
-	time += delta
-
-	position = target_position
+		# Correct way to handle velocity with CharacterBody3D:
+		velocity = direction * SPEED * delta
+		move_and_collide(velocity)
 
 # Take damage from player
 
@@ -56,7 +65,7 @@ func _on_timer_timeout():
 	if raycast.is_colliding():
 		var collider = raycast.get_collider()
 
-		if collider.has_method("damage"):  # Raycast collides with player
+		if collider.is_in_group("player"):  # Raycast collides with player
 			
 			# Play muzzle flash animation(s)
 
