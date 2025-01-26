@@ -69,3 +69,11 @@ func _on_timer_timeout():
 			Audio.play("sounds/enemy_attack.ogg")
 
 			collider.damage(5)  # Apply damage to player
+
+func _on_map_changed(nav_map):
+	print("Navigation map synchronized:", nav_map)
+	# Perform your pathfinding now
+	var start = Vector3(0, 0, 0)
+	var end = Vector3(10, 0, 10)
+	var path = NavigationServer3D.map_get_path(nav_map, start, end, true)
+	print("Path:", path)
