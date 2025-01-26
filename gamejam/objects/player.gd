@@ -47,6 +47,7 @@ signal score_updated
 @onready var blaster_cooldown = $Cooldown
 @onready var player_backpack = %PlayerBackpack
 @onready var death_screen = %DeathScreen
+@onready var animation_player = $AnimationPlayer
 
 
 @export var crosshair:TextureRect
@@ -69,14 +70,17 @@ func _player_died():
 		return
 		
 	did_die = true
+	self.set_process_input(false)
 	Audio.play("sounds/wasted.ogg")
 	death_screen.modulate_visibility(true)
+	animation_player.play("dead")
 	
 	
 	await get_tree().create_timer(5.0).timeout 
 	queue_free()
 	get_tree().reload_current_scene()
 	did_die = false
+	self.set_process_input(true)
 
 func _physics_process(delta):
 	

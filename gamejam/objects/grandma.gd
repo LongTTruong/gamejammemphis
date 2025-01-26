@@ -64,7 +64,7 @@ func _on_timer_timeout():
 	if raycast.is_colliding():
 		var collider = raycast.get_collider()
 
-		if collider.has_method("damage"):  # Raycast collides with player
+		if collider.is_in_group("player"):  # Raycast collides with player
 
 			Audio.play("sounds/enemy_attack.ogg")
 
