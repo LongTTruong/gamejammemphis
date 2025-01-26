@@ -1,3 +1,5 @@
 # Godot 4+ specific ignores
 .godot/
 /android/
+/addons/maaacks_menus_template/base/translations/menus_translations.en.translation
+/addons/maaacks_menus_template/base/translations/menus_translations.fr.translation
