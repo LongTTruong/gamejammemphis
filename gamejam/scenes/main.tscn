@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=3 uid="uid://dxvvlck8lej3f"]
+[gd_scene load_steps=17 format=3 uid="uid://dxvvlck8lej3f"]
 
 [ext_resource type="Environment" uid="uid://jvmpkdwaeaq" path="res://scenes/main-environment.tres" id="1_q8fpv"]
 [ext_resource type="PackedScene" uid="uid://dl2ed4gkybggf" path="res://objects/player.tscn" id="2_elriq"]
@@ -13,6 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://d2g78tpqbyf5g" path="res://objects/enemy.tscn" id="8_7ty2f"]
 [ext_resource type="PackedScene" uid="uid://oqfhfp1a80qd" path="res://objects/cloud.tscn" id="10_5ksau"]
 [ext_resource type="PackedScene" uid="uid://isylvwwh0hle" path="res://objects/grandma.tscn" id="13_xvjby"]
+[ext_resource type="Script" path="res://scenes/node_3d.gd" id="14_as813"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_fpmwk"]
 font = ExtResource("3_w27de")
@@ -214,9 +215,16 @@ transform = Transform3D(1.12202, 1.39419, -2.40776, 1.53922, 1.85165, 1.78946, 2
 [node name="cube2" parent="." instance=ExtResource("10_5ksau")]
 transform = Transform3D(1.49603, 0.232188, 3.70243, 1.85892, 3.40786, -0.964843, -3.21035, 2.08149, 1.16666, -9.48509, -7.4684, 3.67195)
 
+[node name="Node3D" type="Node3D" parent="."]
+script = ExtResource("14_as813")
+chunk_scale = 1.0
+tree_scene = ExtResource("7_wggef")
+enemy = ExtResource("8_7ty2f")
+
 [connection signal="health_updated" from="Player" to="HUD" method="_on_health_updated"]
 [connection signal="item_equipped" from="HUD/PlayerBackpack" to="Player" method="_on_player_backpack_item_equipped"]
 [connection signal="on_destroyed" from="Enemies/enemy-flying" to="HUD" method="_on_enemyflying_on_destroyed"]
 [connection signal="on_destroyed" from="Enemies/enemy-flying2" to="HUD" method="_on_enemyflying_on_destroyed"]
 [connection signal="on_destroyed" from="Enemies/enemy-flying3" to="HUD" method="_on_enemyflying_on_destroyed"]
 [connection signal="on_destroyed" from="Enemies/enemy-flying4" to="HUD" method="_on_enemyflying_on_destroyed"]
+[connection signal="child_entered_tree" from="Node3D" to="Node3D" method="_on_child_entered_tree"]

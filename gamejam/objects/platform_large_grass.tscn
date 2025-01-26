@@ -9,6 +9,9 @@ data = PackedVector3Array(2.5, 0.2, 2.3, 2.4, 0, 2.22, 2.355, 0, 2.355, 2.355, 0
 
 [node name="platform-large-grass" instance=ExtResource("1_aqto8")]
 
+[node name="platform-large-grass2" parent="." index="0"]
+layers = 9
+
 [node name="StaticBody3D" type="StaticBody3D" parent="platform-large-grass2" index="0"]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="platform-large-grass2/StaticBody3D" index="0"]
