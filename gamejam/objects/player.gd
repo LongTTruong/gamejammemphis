@@ -12,6 +12,7 @@ var items: Array[InventoryItem] = [];
 var weapon: Weapon
 var weapon_index := 0
 
+
 var mouse_sensitivity = 1000
 var gamepad_sensitivity := 0.075
 
@@ -146,6 +147,9 @@ func handle_controls(_delta):
 	if Input.is_action_just_pressed("mouse_capture") and !player_backpack.is_backpack_visible():
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 		mouse_captured = true
+		
+	if Input.is_action_just_pressed("reload"):
+		weapon.play("reload")
 	
 	if Input.is_action_just_pressed("mouse_capture_exit"):
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE

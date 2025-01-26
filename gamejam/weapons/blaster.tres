@@ -15,5 +15,6 @@ max_distance = 10
 damage = 25.0
 spread = 1.0
 shot_count = 3
+magazine_size = 5
 sound_shoot = "sounds/bubble_sound.ogg"
 crosshair = ExtResource("1_2onsr")
