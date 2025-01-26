@@ -1,21 +1,16 @@
-[gd_scene load_steps=21 format=3 uid="uid://dxvvlck8lej3f"]
+[gd_scene load_steps=16 format=3 uid="uid://dxvvlck8lej3f"]
 
 [ext_resource type="Environment" uid="uid://jvmpkdwaeaq" path="res://scenes/main-environment.tres" id="1_q8fpv"]
 [ext_resource type="PackedScene" uid="uid://dl2ed4gkybggf" path="res://objects/player.tscn" id="2_elriq"]
 [ext_resource type="Script" path="res://scripts/hud.gd" id="3_s8mkj"]
 [ext_resource type="FontFile" uid="uid://biqtga8moh7ah" path="res://fonts/lilita_one_regular.ttf" id="3_w27de"]
-[ext_resource type="Script" path="res://addons/gloot/ui/ctrl_item_slot.gd" id="5_3b6f4"]
 [ext_resource type="PackedScene" uid="uid://dpm3l05d7fu35" path="res://objects/platform.tscn" id="5_3s40e"]
 [ext_resource type="PackedScene" uid="uid://r7rt7pth4u7o" path="res://objects/wall_low.tscn" id="5_6vel1"]
-[ext_resource type="Texture2D" uid="uid://bpmdtgysdm2tp" path="res://images/field_background.png" id="6_1mmxy"]
 [ext_resource type="PackedScene" uid="uid://xvpik18yjlvj" path="res://scenes/player_backpack.tscn" id="5_llg8y"]
-[ext_resource type="PackedScene" uid="uid://dsj7cua1vbmaq" path="res://scenes/death_screen.tscn" id="6_xny6u"]
+[ext_resource type="PackedScene" uid="uid://cr4jwjjsktsk6" path="res://scenes/death_screen.tscn" id="6_xny6u"]
 [ext_resource type="PackedScene" uid="uid://c71evdjblk5wp" path="res://objects/wall_high.tscn" id="7_cabne"]
-[ext_resource type="Texture2D" uid="uid://cdhuw0juxw3up" path="res://images/field_highlighted_background.png" id="7_vq2bo"]
 [ext_resource type="PackedScene" uid="uid://bvx5cvigosg0s" path="res://objects/platform_large_grass.tscn" id="7_wggef"]
 [ext_resource type="PackedScene" uid="uid://d2g78tpqbyf5g" path="res://objects/enemy.tscn" id="8_7ty2f"]
-[ext_resource type="Script" path="res://addons/gloot/core/item_slot.gd" id="8_poaax"]
-[ext_resource type="JSON" path="res://tests/data/protoset_basic.json" id="9_gxdo6"]
 [ext_resource type="PackedScene" uid="uid://oqfhfp1a80qd" path="res://objects/cloud.tscn" id="10_5ksau"]
 [ext_resource type="PackedScene" uid="uid://isylvwwh0hle" path="res://objects/grandma.tscn" id="13_xvjby"]
 
@@ -24,14 +19,6 @@ font = ExtResource("3_w27de")
 font_size = 36
 outline_size = 12
 outline_color = Color(0, 0, 0, 0.470588)
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4x3l0"]
-texture = ExtResource("6_1mmxy")
-region_rect = Rect2(0, 0, 32, 32)
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_u6ngh"]
-texture = ExtResource("7_vq2bo")
-region_rect = Rect2(0, 0, 32, 32)
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_is6mp"]
 vertices = PackedVector3Array(-4.61088, 1.5, -7.61088, -3.61088, 1.5, -3.36088, 0.639122, 1.5, -4.36088, -0.360878, 1.5, -8.61088, 9.63912, 3.5, -4.86088, 8.88912, 3.5, -4.36088, 12.8891, 3.5, -2.11088, 14.8891, 3.5, -5.61088, 11.1391, 3.5, -7.86088, 1.88912, 4, -4.11088, 1.88912, 4, -2.86088, 3.13912, 4, -2.86088, 3.13912, 4, -4.11088, -7.11088, 3.5, -3.11088, -7.11088, 3.5, -1.86088, -5.86088, 3.5, -1.86088, -5.86088, 3.5, -3.11088, 6.13912, 2, -2.11088, 6.88912, 2, -1.11088, 7.88912, 2, -1.86088, 7.13912, 2, -2.86088, -2.11088, 0.5, -2.11088, -2.11088, 0.5, 2.13912, 2.13912, 0.5, 2.13912, 2.13912, 0.5, -2.11088, -7.61088, 2, -0.110878, -8.61088, 2, 3.63912, -8.61088, 2, 4.13912, -4.36088, 2, 5.13912, -3.36088, 2, 1.13912, 2.38912, 1.5, 3.88912, 3.38912, 1.5, 8.13912, 7.63912, 1.5, 7.13912, 6.63912, 1.5, 2.88912, -3.11088, 1, 5.88912, -3.11088, 1, 7.13912, -1.86088, 1, 7.13912, -1.86088, 1, 5.88912)

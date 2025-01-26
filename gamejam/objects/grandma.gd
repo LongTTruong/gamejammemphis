@@ -2,12 +2,20 @@ extends CharacterBody3D
 
 var player = null
 var gravity := 0.0
+var health := 1000
+var time := 0.0
+var target_position: Vector3
+var destroyed := false
+
+signal on_destroyed
 
 @export var SPEED = 3.0
 @export var player_path : NodePath
 
 @onready var nav_agent = $NavigationAgent3D
 @onready var animation_player = $AnimationPlayer
+
+@onready var raycast = $RayCast
 
 func _ready():
 	player = get_tree().get_first_node_in_group("player")
@@ -33,3 +41,31 @@ func handle_gravity(delta):
 	
 	if gravity > 0 and is_on_floor():
 		gravity = 0
+		
+func damage(amount):
+	Audio.play("sounds/enemy_hurt.ogg")
+
+	health -= amount
+
+	if health <= 0 and !destroyed:
+		destroy()
+		
+func destroy():
+	Audio.play("sounds/Taco_Bell_Bong.ogg")
+
+	destroyed = true
+	on_destroyed.emit()
+	queue_free()
+	
+#Do damage every .25 seconds if colliding
+func _on_timer_timeout():
+	raycast.force_raycast_update()
+	
+	if raycast.is_colliding():
+		var collider = raycast.get_collider()
+
+		if collider.has_method("damage"):  # Raycast collides with player
+
+			Audio.play("sounds/enemy_attack.ogg")
+
+			collider.damage(5)  # Apply damage to player

@@ -992,6 +992,7 @@ radius = 0.7
 height = 1.4
 
 [node name="Grandma" type="CharacterBody3D"]
+collision_layer = 5
 script = ExtResource("1_whi3q")
 
 [node name="Armature" type="Node3D" parent="."]
@@ -1718,3 +1719,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 shape = SubResource("CapsuleShape3D_bibif")
 
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="."]
+
+[node name="RayCast" type="RayCast3D" parent="."]
+target_position = Vector3(0, 1, 1)
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 0.1
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

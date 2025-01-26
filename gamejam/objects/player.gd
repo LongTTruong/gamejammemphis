@@ -7,7 +7,6 @@ extends CharacterBody3D
 @export_subgroup("Weapons")
 @export var weapons: Array[Weapon] = []
 
-
 var items: Array[InventoryItem] = [];
 
 var weapon: Weapon
@@ -245,38 +244,46 @@ func action_shoot():
 		muzzle.scale = Vector3.ONE * randf_range(0.40, 0.75)
 		muzzle.position = container.position - weapon.muzzle_position
 		
+		#Spawns projectile right on the camera. really shitty code :D
+		var projectile = preload("res://objects/projectile.tscn")
+		var boba = projectile.instantiate()
+		boba.damage = weapon.damage
+		boba.transform = camera.global_transform
+		boba.direction = -(boba.transform.basis.z * boba.muzzle_velocity)
+		get_tree().root.add_child(boba)
+		
 		blaster_cooldown.start(weapon.cooldown)
 		
 		# Shoot the weapon, amount based on shot count
 		
-		for n in weapon.shot_count:
-		
-			raycast.target_position.x = randf_range(-weapon.spread, weapon.spread)
-			raycast.target_position.y = randf_range(-weapon.spread, weapon.spread)
-			
-			raycast.force_raycast_update()
-			
-			if !raycast.is_colliding(): continue # Don't create impact when raycast didn't hit
-			
-			var collider = raycast.get_collider()
-			
-			# Hitting an enemy
-			
-			if collider.has_method("damage"):
-				collider.damage(weapon.damage)
-				Audio.play("sounds/squish.ogg")
+		#for n in weapon.shot_count:
+		#
+			#raycast.target_position.x = randf_range(-weapon.spread, weapon.spread)
+			#raycast.target_position.y = randf_range(-weapon.spread, weapon.spread)
+			#
+			#raycast.force_raycast_update()
+			#
+			#if !raycast.is_colliding(): continue # Don't create impact when raycast didn't hit
+			#
+			#var collider = raycast.get_collider()
+			#
+			## Hitting an enemy
+			#
+			#if collider.has_method("damage"):
+				#collider.damage(weapon.damage)
+				#Audio.play("sounds/squish.ogg")
 			
 			# Creating an impact animation
 			
-			var impact = preload("res://objects/impact.tscn")
-			var impact_instance = impact.instantiate()
-			
-			impact_instance.play("shot")
-			
-			get_tree().root.add_child(impact_instance)
-			
-			impact_instance.position = raycast.get_collision_point() + (raycast.get_collision_normal() / 10)
-			impact_instance.look_at(camera.global_transform.origin, Vector3.UP, true) 
+			#var impact = preload("res://objects/impact.tscn")
+			#var impact_instance = impact.instantiate()
+			#
+			#impact_instance.play("shot")
+			#
+			#get_tree().root.add_child(impact_instance)
+			#
+			#impact_instance.position = raycast.get_collision_point() + (raycast.get_collision_normal() / 10)
+			#impact_instance.look_at(camera.global_transform.origin, Vector3.UP, true) 
 
 # Toggle between available weapons (listed in 'weapons')
 
