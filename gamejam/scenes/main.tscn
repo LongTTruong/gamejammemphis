@@ -220,6 +220,7 @@ script = ExtResource("14_as813")
 chunk_scale = 1.0
 tree_scene = ExtResource("7_wggef")
 enemy = ExtResource("8_7ty2f")
+cloud = ExtResource("10_5ksau")
 
 [connection signal="health_updated" from="Player" to="HUD" method="_on_health_updated"]
 [connection signal="item_equipped" from="HUD/PlayerBackpack" to="Player" method="_on_player_backpack_item_equipped"]
@@ -227,4 +228,3 @@ enemy = ExtResource("8_7ty2f")
 [connection signal="on_destroyed" from="Enemies/enemy-flying2" to="HUD" method="_on_enemyflying_on_destroyed"]
 [connection signal="on_destroyed" from="Enemies/enemy-flying3" to="HUD" method="_on_enemyflying_on_destroyed"]
 [connection signal="on_destroyed" from="Enemies/enemy-flying4" to="HUD" method="_on_enemyflying_on_destroyed"]
-[connection signal="child_entered_tree" from="Node3D" to="Node3D" method="_on_child_entered_tree"]

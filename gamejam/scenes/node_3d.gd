@@ -8,6 +8,7 @@ extends Node3D
 @export var view_distance: int = 3
 @export var tree_scene : PackedScene
 @export var enemy : PackedScene
+@export var cloud : PackedScene
 
 var loaded_chunks = {}
 var noise = FastNoiseLite.new()
@@ -22,7 +23,7 @@ func generate_chunk(offset: Vector3):
 	mesh_instance.mesh = mesh
 	add_child(mesh_instance)
 	
-func _process(delta):
+func _process(_delta):
 	var player_pos = get_tree().current_scene.get_node("Player").global_position
 	var chunk_pos = Vector3(
 		floor(player_pos.x / (chunk_size * chunk_scale)),
@@ -92,10 +93,14 @@ func place_objects(offset: Vector3):
 				var tree = tree_scene.instantiate()
 				add_child(tree)
 				tree.global_position = Vector3(world_x, height, world_z)
+			if randf() < 0.01:
+				var cloud = cloud.instantiate()
+				add_child(cloud)
+				cloud.global_position = Vector3(world_x, height* randf_range(-4,-7), world_z )
 			if randf() < 0.001:
-				var enemy = enemy.instantiate()
-				add_child(enemy)
-				enemy.global_position = Vector3(world_x, height * randf_range(-1.0,-3.0), world_z)
+				var mob = enemy.instantiate()
+				add_child(mob)
+				mob.global_position = Vector3(world_x, height * randf_range(-1.0,-3.0), world_z)
 				
 func unload_chunks(center_chunk: Vector3):
 	for chunk_key in loaded_chunks.keys():
@@ -103,7 +108,3 @@ func unload_chunks(center_chunk: Vector3):
 			var chunk = loaded_chunks[chunk_key]
 			chunk.queue_free()
 			loaded_chunks.erase(chunk_key)
-
-
-func _on_child_entered_tree(node: Node) -> void:
-	pass
