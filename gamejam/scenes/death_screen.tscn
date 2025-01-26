@@ -1,4 +1,4 @@
-[gd_scene load_steps=4 format=3 uid="uid://dsj7cua1vbmaq"]
+[gd_scene load_steps=4 format=3 uid="uid://cr4jwjjsktsk6"]
 
 [ext_resource type="Script" path="res://scripts/death_screen_control.gd" id="1_7y1jt"]
 [ext_resource type="Script" path="res://scripts/death_screen.gd" id="1_crx54"]

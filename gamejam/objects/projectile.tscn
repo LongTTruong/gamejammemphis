@@ -1,37 +1,24 @@
 [gd_scene load_steps=4 format=3 uid="uid://dw5rr7tkfeaba"]
 
 [ext_resource type="PackedScene" uid="uid://cu1k2ya3d1pbp" path="res://models/boba.glb" id="1_rdp7o"]
-
-[sub_resource type="GDScript" id="GDScript_jm6vc"]
-script/source = "extends Area3D
-
-@export var g = Vector3.DOWN * 20
-@export var muzzle_velocity = 25
-var velocity = Vector3.ZERO
-
-
-func _physics_process(delta):
-	velocity += g * delta
-	look_at(transform.origin + velocity.normalized(), Vector3.UP)
-	transform.origin += velocity * delta
-
-func _on_projectile_body_entered(body: Node3D) -> void:
-	if body.is_in_group(\"hitbox\"):
-		emit_signal(\"damage\", transform.origin)
-		body.queue_free()
-
-
-func _on_timer_timeout() -> void:
-	queue_free()
-"
+[ext_resource type="Script" path="res://objects/projectile.gd" id="1_wb0op"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_q7f6b"]
 
 [node name="Projectile" type="Area3D"]
-script = SubResource("GDScript_jm6vc")
+collision_layer = 6
+collision_mask = 14
+script = ExtResource("1_wb0op")
 
 [node name="boba" parent="." instance=ExtResource("1_rdp7o")]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 0, 0)
 shape = SubResource("SphereShape3D_q7f6b")
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 5.0
+autostart = true
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

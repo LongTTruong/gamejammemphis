@@ -12,7 +12,6 @@ config_version=5
 
 config/name="Boba Strike: Globally Offensive"
 config/version="0.1"
-run/main_scene="res://scenes/main.tscn"
 config/tags=PackedStringArray("starterkit")
 run/main_scene="res://addons/maaacks_menus_template/examples/scenes/main_menu_with_animations.tscn"
 config/features=PackedStringArray("4.3", "Forward Plus")
@@ -136,6 +135,13 @@ interact={
 [internationalization]
 
 locale/translations=PackedStringArray("res://addons/maaacks_menus_template/base/translations/menus_translations.en.translation", "res://addons/maaacks_menus_template/base/translations/menus_translations.fr.translation")
+
+[layer_names]
+
+3d_physics/layer_1="Player"
+3d_physics/layer_2="Enemies"
+3d_physics/layer_3="Projectiles"
+3d_physics/layer_4="Environment"
 
 [maaacks_menus_template]
 

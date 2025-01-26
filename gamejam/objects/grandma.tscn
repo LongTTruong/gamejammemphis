@@ -992,6 +992,7 @@ radius = 0.7
 height = 1.4
 
 [node name="Grandma" type="CharacterBody3D"]
+collision_layer = 5
 script = ExtResource("1_whi3q")
 
 [node name="Armature" type="Node3D" parent="."]
