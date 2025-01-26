@@ -264,6 +264,7 @@ func action_shoot():
 			
 			if collider.has_method("damage"):
 				collider.damage(weapon.damage)
+				Audio.play("sounds/squish.ogg")
 			
 			# Creating an impact animation
 			
